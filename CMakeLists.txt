@@ -1,21 +1,11 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.16...4.4)
 project(SW_RACER_RE)
 
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/common/bootstrap.cmake" NO_POLICY_SCOPE)
+
+include(compilerconfig)
 
 set(USE_RELEASE_HOOK OFF)
-
-if (MINGW)
-    add_compile_options(
-            -Wno-multichar
-            -Werror=incompatible-pointer-types
-            -Werror=implicit-function-declaration
-            # x87-only float math like the original; clang's i686 default is SSE2 math
-            -march=pentiumpro
-            -mfpmath=387
-    )
-endif()
 
 include(cmake/Sanitizers.cmake)
 
@@ -41,31 +31,20 @@ add_library(swe1r_globals INTERFACE)
 target_include_directories(swe1r_globals INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_compile_definitions(swe1r_globals INTERFACE INCLUDE_DX_HEADERS=1)
 
-file(GLOB SOURCES
-    # base files
-    src/main.c
-    src/swr.c
-    src/stdPlatform.c
-    src/FUN.c
-    # specifics
-    src/Dss/*c
-    src/Engine/*.c
-    src/General/*.c
-    src/Gui/*.c
-    src/Main/*.c
-    src/Platform/*.c
-    src/Primitives/*.c
-    src/Raster/*.c
-    src/Unknown/*.c
-    src/Win95/*.c
-    src/Swr/*.c
-)
-add_library(swe1r_functions OBJECT ${SOURCES})
-add_dependencies(swe1r_functions generate_global_h)
-target_include_directories(swe1r_functions PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_include_directories(swe1r_functions PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/generated)
-target_compile_definitions(swe1r_functions PUBLIC GLFW_INCLUDE_NONE=1)
-target_link_libraries(swe1r_functions PUBLIC swe1r_globals swr_memsafety winmm Comctl32 glad glfw dxguid)
+add_subdirectory(src)
+
+if (MINGW)
+    target_compile_options(
+      swe1r_functions
+      PRIVATE
+        -Wno-multichar
+        -Werror=incompatible-pointer-types
+        -Werror=implicit-function-declaration
+        # x87-only float math like the original; clang's i686 default is SSE2 math
+        -march=pentiumpro
+        -mfpmath=387
+    )
+endif()
 
 # based on $SOURCES, generate the hooked functions
 set(HOOK_HEADER_FILES "")

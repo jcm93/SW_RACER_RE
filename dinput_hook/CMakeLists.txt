@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.16...4.4)
 project(SW_RACER_RE)
 
 add_link_options(-static -static-libgcc)
@@ -10,14 +10,8 @@ if (ENABLE_ASAN)
     add_compile_options(-fsanitize=address -fno-omit-frame-pointer)
 endif()
 
-file(GLOB IMGUI_SOURCES imgui-1.91.1/*.cpp)
 add_library(imgui STATIC
-        ${IMGUI_SOURCES}
-        imgui-1.91.1/backends/imgui_impl_win32.cpp
-        imgui-1.91.1/backends/imgui_impl_dx9.cpp
-        imgui-1.91.1/backends/imgui_impl_glfw.cpp
-        imgui-1.91.1/backends/imgui_impl_opengl3.cpp
-        imgui-1.91.1/misc/cpp/imgui_stdlib.cpp
+        imgui-1.91.1/imgui.cpp
 )
 target_include_directories(imgui PUBLIC imgui-1.91.1 imgui-1.91.1/misc/cpp imgui-1.91.1/backends)
 target_link_libraries(imgui PUBLIC glfw)
