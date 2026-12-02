@@ -6,6 +6,7 @@
 
 #include <macros.h>
 #include <stdio.h>
+#include <stdarg.h>
 
 // 0x00408e40
 void* stdPlatform_Alloc(unsigned int size)
@@ -51,7 +52,7 @@ int stdPlatform_Printf(const char* format, ...)
     va_start(args, format);
 
     vsnprintf(std_output_buffer, 0x800, format, args);
-    OutputDebugStringA(std_output_buffer);
+    // OutputDebugStringA(std_output_buffer);
 
     va_end(args);
 

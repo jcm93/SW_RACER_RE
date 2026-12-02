@@ -954,7 +954,7 @@ void RenderMiniMapDotsAndCrosses()
 }
 
 // 0x0044F670
-void swrSprite_Draw1(swrSpriteTexture* a1, short a2, int a3, float a4, float a5, float angle, short a7, short a8, int a9, float a10, unsigned __int8 a11, float a12, unsigned __int8 a13)
+void swrSprite_Draw1(swrSpriteTexture* a1, short a2, int a3, float a4, float a5, float angle, short a7, short a8, int a9, float a10, uint8_t a11, float a12, uint8_t a13)
 {
     HANG("TODO");
 }

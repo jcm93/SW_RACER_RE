@@ -6,7 +6,9 @@
 // This file is for parsing by Ghidra "parse C source" command and documentation
 
 #include <windows.h>
+#ifdef _MSC_VER
 #include <ole2.h>
+#endif
 
 #ifdef INCLUDE_DX_HEADERS
 

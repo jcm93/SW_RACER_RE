@@ -1,6 +1,7 @@
 #include "std.h"
 
 #include <stdio.h>
+#include <stdarg.h>
 #include "globals.h"
 
 #include <Platform/cstdlib.h>
@@ -81,7 +82,7 @@ int stdFilePrintf(FILE* f, const char* format, ...)
 }
 
 // 0x0048c680
-wchar_t* stdFileGetws(FILE* _File, wchar_t* _Dst, size_t _SizeInWords)
+uint16_t* stdFileGetws(FILE* _File, uint16_t* _Dst, size_t _SizeInWords)
 {
     return fgetws(_Dst, _SizeInWords, _File);
 }

@@ -6,6 +6,7 @@
 #include "rdLight.h"
 
 #include <macros.h>
+#include <string.h>
 #include <General/stdMath.h>
 #include <Primitives/rdMatrix.h>
 #include <Primitives/rdVector.h>

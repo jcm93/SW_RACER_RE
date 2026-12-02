@@ -1,6 +1,8 @@
 #ifndef SWR_MAIN_H
 #define SWR_MAIN_H
 
+#include <stdlib.h>
+
 #define Main_Startup_ADDR (0x00423cc0)
 #define Main_Shutdown_ADDR (0x004240d0)
 

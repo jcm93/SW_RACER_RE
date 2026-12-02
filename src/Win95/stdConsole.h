@@ -2,7 +2,9 @@
 #define STD_CONSOLE_H
 
 #include <windows.h>
+#ifdef _MSC_VER
 #include <winuser.h>
+#endif
 
 #include "types.h"
 

@@ -173,27 +173,27 @@ int swrConfig_ReadVideoConfig(char* config_type)
         if (strcmp(stdConffile_g_entry.aArgs[0].argName, "end.") == 0)
             break;
 
-        if (strcmpi(stdConffile_g_entry.aArgs[0].argName, "VIDEO") == 0) {
+        if (strcasecmp(stdConffile_g_entry.aArgs[0].argName, "VIDEO") == 0) {
             char* name = stdConffile_g_entry.aArgs[1].argName;
             char* value = stdConffile_g_entry.aArgs[1].argValue;
 
-            if (strcmpi(name, "REFLECTIONS") == 0) {
-                swrConfig_VIDEO_REFLECTIONS = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "ZEFFECTS") == 0) {
-                swrConfig_VIDEO_ZEFFECTS = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "DYNAMIC_LIGHTING") == 0) {
-                swrConfig_VIDEO_DYNAMIC_LIGHTING = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "VSYNC") == 0) {
-                swrConfig_VIDEO_VSYNC = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "LENSFLARE") == 0) {
-                swrConfig_VIDEO_LENSFLARE = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "ENGINEEXHAUST") == 0) {
-                swrConfig_VIDEO_ENGINEEXHAUST = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "TEXTURE_RES") == 0) {
+            if (strcasecmp(name, "REFLECTIONS") == 0) {
+                swrConfig_VIDEO_REFLECTIONS = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "ZEFFECTS") == 0) {
+                swrConfig_VIDEO_ZEFFECTS = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "DYNAMIC_LIGHTING") == 0) {
+                swrConfig_VIDEO_DYNAMIC_LIGHTING = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "VSYNC") == 0) {
+                swrConfig_VIDEO_VSYNC = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "LENSFLARE") == 0) {
+                swrConfig_VIDEO_LENSFLARE = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "ENGINEEXHAUST") == 0) {
+                swrConfig_VIDEO_ENGINEEXHAUST = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "TEXTURE_RES") == 0) {
                 swrConfig_VIDEO_TEXTURE_RES = atoi(value);
-            } else if (strcmpi(name, "MODEL_DETAIL") == 0) {
+            } else if (strcasecmp(name, "MODEL_DETAIL") == 0) {
                 swrConfig_VIDEO_MODEL_DETAIL = atoi(value);
-            } else if (strcmpi(name, "DRAWDISTANCE") == 0) {
+            } else if (strcasecmp(name, "DRAWDISTANCE") == 0) {
                 swrConfig_VIDEO_DRAWDISTANCE = atoi(value);
             } else {
                 stdConffile_Close();
@@ -321,28 +321,28 @@ int swrConfig_ReadForceFeedbackConfig(char* config_type)
         if (strcmp(stdConffile_g_entry.aArgs[0].argName, "end.") == 0)
             break;
 
-        if (strcmpi(stdConffile_g_entry.aArgs[0].argName, "FORCEFEEDBACK") == 0) {
+        if (strcasecmp(stdConffile_g_entry.aArgs[0].argName, "FORCEFEEDBACK") == 0) {
             char* name = stdConffile_g_entry.aArgs[1].argName;
             char* value = stdConffile_g_entry.aArgs[1].argValue;
 
-            if (strcmpi(name, "STRENGTH") == 0) {
+            if (strcasecmp(name, "STRENGTH") == 0) {
                 swrConfig_FORCE_STRENGTH = atoi(value);
-            } else if (strcmpi(name, "AUTOCENTER") == 0) {
+            } else if (strcasecmp(name, "AUTOCENTER") == 0) {
                 swrConfig_FORCE_AUTOCENTER = atoi(value);
-            } else if (strcmpi(name, "COLLISIONS") == 0) {
+            } else if (strcasecmp(name, "COLLISIONS") == 0) {
                 swrConfig_FORCE_COLLISIONS = atoi(value);
-            } else if (strcmpi(name, "DAMAGE") == 0) {
+            } else if (strcasecmp(name, "DAMAGE") == 0) {
                 swrConfig_FORCE_DAMAGE = atoi(value);
-            } else if (strcmpi(name, "TERRAIN") == 0) {
+            } else if (strcasecmp(name, "TERRAIN") == 0) {
                 swrConfig_FORCE_TERRAIN = atoi(value);
-            } else if (strcmpi(name, "PODACTIONS") == 0) {
+            } else if (strcasecmp(name, "PODACTIONS") == 0) {
                 swrConfig_FORCE_PODACTIONS = atoi(value);
-            } else if (strcmpi(name, "GFORCES") == 0) {
-                swrConfig_FORCE_GFORCES = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "ENGINERUMBLE") == 0) {
-                swrConfig_FORCE_ENGINERUMBLE = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "ENABLED") == 0) {
-                if (Main_force_feedback != 0 && swrControl_forceFeedbackAvailable != 0 && strcmpi(value, "TRUE") == 0) {
+            } else if (strcasecmp(name, "GFORCES") == 0) {
+                swrConfig_FORCE_GFORCES = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "ENGINERUMBLE") == 0) {
+                swrConfig_FORCE_ENGINERUMBLE = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "ENABLED") == 0) {
+                if (Main_force_feedback != 0 && swrControl_forceFeedbackAvailable != 0 && strcasecmp(value, "TRUE") == 0) {
                     swrConfig_FORCE_ENABLED = 1;
                 } else {
                     swrConfig_FORCE_ENABLED = 0;
@@ -474,25 +474,25 @@ int swrConfig_ReadAudioConfig(char* dirname)
         if (strcmp(stdConffile_g_entry.aArgs[0].argName, "end.") == 0)
             break;
 
-        if (strcmpi(stdConffile_g_entry.aArgs[0].argName, "AUDIO") == 0) {
+        if (strcasecmp(stdConffile_g_entry.aArgs[0].argName, "AUDIO") == 0) {
             char* name = stdConffile_g_entry.aArgs[1].argName;
             char* value = stdConffile_g_entry.aArgs[1].argValue;
 
-            if (strcmpi(name, "HIRES") == 0) {
-                Main_hiRes_sound = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "SYS") == 0) {
-                Main_sound = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "3D") == 0) {
-                Sound_enabled_3d = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "DOPPLER") == 0) {
-                Main_doppler_sound = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "GAINMATCH") == 0) {
+            if (strcasecmp(name, "HIRES") == 0) {
+                Main_hiRes_sound = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "SYS") == 0) {
+                Main_sound = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "3D") == 0) {
+                Sound_enabled_3d = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "DOPPLER") == 0) {
+                Main_doppler_sound = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "GAINMATCH") == 0) {
                 Main_sound_gain_adjust = (float) atof(value);
                 swrSound_SetMainGain(Main_sound_gain_adjust);
-            } else if (strcmpi(name, "VOICE") == 0) {
-                swrRace_voices_enabled = strcmpi(value, "ON") == 0;
-            } else if (strcmpi(name, "MUSIC") == 0) {
-                swrRace_music_enabled = strcmpi(value, "ON") == 0;
+            } else if (strcasecmp(name, "VOICE") == 0) {
+                swrRace_voices_enabled = strcasecmp(value, "ON") == 0;
+            } else if (strcasecmp(name, "MUSIC") == 0) {
+                swrRace_music_enabled = strcasecmp(value, "ON") == 0;
             }
         }
     }

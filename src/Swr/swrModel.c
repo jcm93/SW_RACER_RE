@@ -11,6 +11,7 @@
 #include <Primitives/rdVector.h>
 #include <Unknown/rdMatrixStack.h>
 #include <math.h> // fabs
+#include <string.h>
 
 // 0x00408e60
 void* swrModel_AllocMaterial(unsigned int offset, unsigned int byteSize)

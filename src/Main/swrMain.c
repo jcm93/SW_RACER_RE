@@ -18,7 +18,7 @@ void Main_ShutdownError(void)
 {
     const char* err = unknownError_buffer;
     Main_Shutdown();
-    MessageBoxA(NULL, "Unknown error", "Unable to continue Error", 0x2010);
+    //todofix MessageBoxA(NULL, "Unknown error", "Unable to continue Error", 0x2010);
     exit(1);
 }
 
@@ -43,7 +43,7 @@ int Main_ParseCmdLine(char* cmdline)
     }
     do
     {
-        cmp_res = strcmpi(token, "-s");
+        cmp_res = strcasecmp(token, "-s");
         if (cmp_res == 0)
         {
             token = strtok(NULL, "\t\n\r");
@@ -51,7 +51,7 @@ int Main_ParseCmdLine(char* cmdline)
         }
         else
         {
-            cmp_res = strcmpi(token, "-p");
+            cmp_res = strcasecmp(token, "-p");
             if (cmp_res == 0)
             {
                 token = strtok(NULL, "\t\n\r");
@@ -59,7 +59,7 @@ int Main_ParseCmdLine(char* cmdline)
             }
             else
             {
-                cmp_res = strcmpi(token, "-r");
+                cmp_res = strcasecmp(token, "-r");
                 if (cmp_res == 0)
                 {
                     token = strtok(NULL, "\t\n\r");
@@ -76,7 +76,7 @@ int Main_ParseCmdLine(char* cmdline)
                 }
                 else
                 {
-                    cmp_res = strcmpi(token, "-d");
+                    cmp_res = strcasecmp(token, "-d");
                     if (cmp_res == 0)
                     {
                         token = strtok(NULL, "\t\n\r");
@@ -93,10 +93,10 @@ int Main_ParseCmdLine(char* cmdline)
                     }
                     else
                     {
-                        cmp_res = strcmpi(token, "-nut");
+                        cmp_res = strcasecmp(token, "-nut");
                         if (cmp_res != 0)
                         {
-                            cmp_res = strcmpi(token, "-force");
+                            cmp_res = strcasecmp(token, "-force");
                             if (cmp_res == 0)
                             {
                                 token = strtok(NULL, "\t\n\r");
@@ -104,7 +104,7 @@ int Main_ParseCmdLine(char* cmdline)
                             }
                             else
                             {
-                                cmp_res = strcmpi(token, "+3DImpacts");
+                                cmp_res = strcasecmp(token, "+3DImpacts");
                                 if (cmp_res == 0)
                                 {
                                     token = strtok(NULL, "\t\n\r");
@@ -112,7 +112,7 @@ int Main_ParseCmdLine(char* cmdline)
                                 }
                                 else
                                 {
-                                    cmp_res = strcmpi(token, "-v");
+                                    cmp_res = strcasecmp(token, "-v");
                                     if (cmp_res == 0)
                                     {
                                         token = strtok(NULL, "\t\n\r");
@@ -120,7 +120,7 @@ int Main_ParseCmdLine(char* cmdline)
                                     }
                                     else
                                     {
-                                        cmp_res = strcmpi(token, "-i");
+                                        cmp_res = strcasecmp(token, "-i");
                                         if (cmp_res == 0)
                                         {
                                             token = strtok(NULL, "\t\n\r");
@@ -128,7 +128,7 @@ int Main_ParseCmdLine(char* cmdline)
                                         }
                                         else
                                         {
-                                            cmp_res = strcmpi(token, "-f");
+                                            cmp_res = strcasecmp(token, "-f");
                                             if (cmp_res == 0)
                                             {
                                                 token = strtok(NULL, "\t\n\r");
@@ -136,7 +136,7 @@ int Main_ParseCmdLine(char* cmdline)
                                             }
                                             else
                                             {
-                                                cmp_res = strcmpi(token, "-snafu");
+                                                cmp_res = strcasecmp(token, "-snafu");
                                                 if (cmp_res != 0)
                                                     goto next_token;
                                                 token = strtok(NULL, "\t\n\r");

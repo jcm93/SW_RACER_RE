@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include <stdbool.h>
+#include <stdarg.h>
 
 #define swrConfig_WriteMappings_ADDR (0x00406080)
 

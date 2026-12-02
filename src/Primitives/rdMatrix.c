@@ -4,6 +4,7 @@
 #include "globals.h"
 
 #include <macros.h>
+#include <string.h>
 
 // 0x0042fb10
 void rdMatrix_SetColumn(rdMatrix44* mat, int n, rdVector3* in)

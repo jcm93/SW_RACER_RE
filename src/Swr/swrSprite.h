@@ -198,6 +198,6 @@ void RenderMiniMapDotsAndCrosses();
 void swrSprite_AddDirtyRect(short x1, short y1, short x2, short y2);
 void swrSprite_ResetDirtyRects(void);
 
-void swrSprite_Draw1(swrSpriteTexture*, short, int, float, float, float angle, short, short, int, float, unsigned __int8, float, unsigned __int8);
+void swrSprite_Draw1(swrSpriteTexture*, short, int, float, float, float angle, short, short, int, float, uint8_t, float, uint8_t);
 
 #endif // SWRSPRITE_H

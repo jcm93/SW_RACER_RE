@@ -2,6 +2,7 @@
 #define STDFNAMES_H
 
 #include "types.h"
+#include <string.h>
 
 #define stdFnames_FindMedName_ADDR (0x004845b0)
 #define stdFnames_FindExt_ADDR (0x004845e0)

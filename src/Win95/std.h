@@ -2,6 +2,7 @@
 #define STD_H
 
 #include <stdio.h>
+#include <stdint.h>
 
 #define stdCalcBitPos_ADDR (0x00484880)
 
@@ -27,6 +28,6 @@ int stdFtell(FILE* _File);
 int stdFseek(FILE* _File, int _Offset, int _Origin);
 int stdFileSize(const char* _Filename);
 int stdFilePrintf(FILE* f, const char* format, ...);
-wchar_t* stdFileGetws(FILE* _File, wchar_t* _Dst, size_t _SizeInWords);
+uint16_t* stdFileGetws(FILE* _File, uint16_t* _Dst, size_t _SizeInWords);
 
 #endif // STD_H

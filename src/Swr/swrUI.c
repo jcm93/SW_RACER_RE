@@ -270,7 +270,7 @@ swrUI_unk* swrUI_FindChildByText(swrUI_unk* list, char* text)
 
     if (list != NULL && text != NULL && (child = list->next) != NULL) {
         do {
-            if (child->str_allocated != NULL && strcmpi(child->str_allocated, text) == 0)
+            if (child->str_allocated != NULL && strcasecmp(child->str_allocated, text) == 0)
                 return child;
             child = child->next2;
         } while (child != NULL);

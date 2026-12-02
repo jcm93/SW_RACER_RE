@@ -9,7 +9,7 @@
 
 #include <windows.h>
 
-#include <detours.h>
+// #include <detours.h>
 
 #ifndef SWR_TEXT_ADDR_
 #define SWR_TEXT_ADDR_ 0x00401000

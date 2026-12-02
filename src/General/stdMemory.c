@@ -4,7 +4,7 @@
 #include "globals.h"
 #include "engine_config.h"
 
-#include <Platform/cstdlib.h>
+#include <stdlib.h>
 #include <string.h>
 
 // Arena allocator for small blocks (<= DAALLOC_SMALL_ALLOC_MAX). Serves the request from a

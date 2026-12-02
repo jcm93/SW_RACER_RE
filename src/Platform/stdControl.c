@@ -3,6 +3,7 @@
 #include "globals.h"
 
 #include <macros.h>
+#include <string.h>
 
 // 0x00485360
 int stdControl_Startup(void)

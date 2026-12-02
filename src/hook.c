@@ -3,6 +3,10 @@
 
 #include <stdio.h>
 #include <windows.h>
+#ifndef _WIN32
+#include <sys/mman.h>
+#include <mach-o/dyld.h>
+#endif
 
 #include "types.h"
 #include "main.h"
@@ -38,14 +42,22 @@ void hook_function(const char* function_name, uint32_t hook_addr_, uint8_t* hook
     }
 
     DWORD oldProtect;
+#ifdef _WIN32
     VirtualProtect(hook_addr, 5, PAGE_EXECUTE_READWRITE, &oldProtect);
+#else
+    mprotect(hook_addr, 5, PROT_READ | PROT_WRITE);
+#endif
 
     uint8_t* rel_addr = hook_dst - (uint32_t)hook_addr - 5;
     hook_addr[0] = 0xe9; // jmp rel32
     hook_addr += 1;
     ((uint32_t*)hook_addr)[0] = (uint32_t)rel_addr;
 
+#ifdef _WIN32
     VirtualProtect(hook_addr, 5, oldProtect, &oldProtect);
+#else
+    mprotect(hook_addr, 5, oldProtect);
+#endif
 }
 
 void hook_abort(uint8_t* hook_addr)
@@ -56,7 +68,11 @@ void hook_abort(uint8_t* hook_addr)
 
 void hook_init(FILE* hook_log)
 {
+#ifdef _WIN32
     g_SWR_BASE_ADDR = (uint8_t*)GetModuleHandleA(NULL);
+#else
+    g_SWR_BASE_ADDR = _dyld_get_image_header(0);
+#endif
     g_SWR_TEXT_ADDR = g_SWR_BASE_ADDR + (uint32_t)SWR_TEXT_OFFSET;
     g_SWR_DATA_ADDR = g_SWR_BASE_ADDR + (uint32_t)SWR_DATA_OFFSET;
 

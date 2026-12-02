@@ -2,6 +2,7 @@
 #define SWRUI_H
 
 #include "types.h"
+#include <strings.h>
 
 // typedef swrUI_unk* (*swrUI_unk_F1)(swrUI_unk* self, int param_2, void* param_3, int param_4);
 // typedef swrUI_unk* (*swrUI_unk_F2)(swrUI_unk* self, unsigned int param_2, void* param_3, int param_4);

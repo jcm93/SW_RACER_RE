@@ -1,40 +1,23 @@
-cmake_minimum_required(VERSION 3.16)
-project(SW_RACER_RE)
-
-add_link_options(-static -static-libgcc)
+# add_link_options(-static -static-libgcc)
 
 # ASan: instrument the vendored libs too. They share std::vector code with ours, and libc++'s
 # container annotations false-positive across an instrumented/uninstrumented boundary (the runtime
 # ignores options set from inside dinput.dll, so detect_container_overflow=0 is not an option).
-if (ENABLE_ASAN)
-    add_compile_options(-fsanitize=address -fno-omit-frame-pointer)
+# if (ENABLE_ASAN)
+#     add_compile_options(-fsanitize=address -fno-omit-frame-pointer)
+# endif()
+
+if(OS_WINDOWS)
+  include(cmake/os-windows.cmake)
+elseif(OS_MACOS)
+  include(cmake/os-macos.cmake)
 endif()
 
-file(GLOB IMGUI_SOURCES imgui-1.91.1/*.cpp)
 add_library(imgui STATIC
-        ${IMGUI_SOURCES}
-        imgui-1.91.1/backends/imgui_impl_win32.cpp
-        imgui-1.91.1/backends/imgui_impl_dx9.cpp
-        imgui-1.91.1/backends/imgui_impl_glfw.cpp
-        imgui-1.91.1/backends/imgui_impl_opengl3.cpp
-        imgui-1.91.1/misc/cpp/imgui_stdlib.cpp
+        imgui-1.91.1/imgui.cpp
 )
 target_include_directories(imgui PUBLIC imgui-1.91.1 imgui-1.91.1/misc/cpp imgui-1.91.1/backends)
 target_link_libraries(imgui PUBLIC glfw)
-
-add_library(detours STATIC
-        detours-master/src/detours.cpp
-        detours-master/src/modules.cpp
-        detours-master/src/disasm.cpp
-        detours-master/src/image.cpp
-        detours-master/src/creatwth.cpp
-        detours-master/src/disolx86.cpp
-)
-target_include_directories(detours PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/detours-master/include)
-target_compile_definitions(detours PUBLIC DETOUR_DEBUG=0)
-if (ENABLE_ASAN)
-    target_compile_options(detours PRIVATE -fno-sanitize=address)# it rewrites code at runtime
-endif()
 
 add_subdirectory(glfw-master)
 
@@ -77,11 +60,147 @@ add_custom_target(generate_build_id ALL
 )
 
 if (NOT USE_RELEASE_HOOK)
-    file(GLOB HOOK_SOURCES *.c *.cpp *.h game_deltas/*.c game_deltas/*.cpp game_deltas/*.h camera/*.cpp camera/*.h nv_dds/*.h nv_dds/*.cpp)
     add_library(dinput_hook SHARED
-        ${HOOK_SOURCES}
         ${EMBEDDED_SHADERS_HEADER}
         ${CMAKE_CURRENT_SOURCE_DIR}/../src/generated/hook_generated.c
+    )
+    target_sources(dinput_hook
+      PRIVATE
+      ai_tuning.cpp
+      ai_tuning.h
+      audio_mix.cpp
+      audio_mix.h
+      collision_viewer.cpp
+      collision_viewer.h
+      config.cpp
+      config.h
+      crash_logger.cpp
+      crash_logger.h
+      custom_track_blocks.cpp
+      custom_track_blocks.h
+      custom_tracks.cpp
+      custom_tracks.h
+      debug_ui.cpp
+      debug_ui.h
+      dinput_hook.c
+      gltf_utils.cpp
+      gltf_utils.h
+      gltf_validate.cpp
+      gltf_validate.h
+      hook_helper.cpp
+      hook_helper.h
+      imgui_utils.cpp
+      imgui_utils.h
+      main.cpp
+      memsafety.cpp
+      memsafety.h
+      meshes.cpp
+      meshes.h
+      mod_registry.cpp
+      mod_registry.h
+      model_replacement.cpp
+      model_replacement.h
+      n64_shader.cpp
+      n64_shader.h
+      node_utils.cpp
+      node_utils.h
+      patch.cpp
+      patch.h
+      perf_stats.cpp
+      perf_stats.h
+      renderer_hook.cpp
+      renderer_hook.h
+      renderer_utils.cpp
+      renderer_utils.h
+      replacements.cpp
+      replacements.h
+      shaders_utils.cpp
+      shaders_utils.h
+      stb_image.h
+      texture_replacement.cpp
+      texture_replacement.h
+      track_manifest.cpp
+      track_manifest.h
+      track_registry.cpp
+      track_registry.h
+      ui_transform.cpp
+      ui_transform.h
+      virtual_block.cpp
+      virtual_block.h
+    )
+    target_sources(dinput_hook
+      PRIVATE
+      game_deltas/DirectX_delta.c
+      game_deltas/DirectX_delta.h
+      game_deltas/main_delta.c
+      game_deltas/main_delta.h
+      game_deltas/rdMaterial_delta.c
+      game_deltas/rdMaterial_delta.h
+      game_deltas/rdMatrix_delta.c
+      game_deltas/rdMatrix_delta.h
+      game_deltas/sithRender_delta.cpp
+      game_deltas/sithRender_delta.h
+      game_deltas/sony_pad_rumble.cpp
+      game_deltas/sony_pad_rumble.h
+      game_deltas/std3D_delta.cpp
+      game_deltas/std3D_delta.h
+      game_deltas/stdConsole_delta.cpp
+      game_deltas/stdConsole_delta.h
+      game_deltas/stdControl_delta.c
+      game_deltas/stdControl_delta.h
+      game_deltas/stdDisplay_delta.c
+      game_deltas/stdDisplay_delta.h
+      game_deltas/swrAssetBuffer_delta.cpp
+      game_deltas/swrAssetBuffer_delta.h
+      game_deltas/swrControl_delta.cpp
+      game_deltas/swrControl_delta.h
+      game_deltas/swrDisplay_delta.c
+      game_deltas/swrDisplay_delta.h
+      game_deltas/swrGamepadNav_delta.cpp
+      game_deltas/swrGamepadNav_delta.h
+      game_deltas/swrMain_delta.cpp
+      game_deltas/swrMain_delta.h
+      game_deltas/swrMain_smoothing.cpp
+      game_deltas/swrMain_smoothing.h
+      game_deltas/swrModel_delta.cpp
+      game_deltas/swrModel_delta.h
+      game_deltas/swrMultiplayer_delta.cpp
+      game_deltas/swrMultiplayer_delta.h
+      game_deltas/swrObjHang_delta.cpp
+      game_deltas/swrObjHang_delta.h
+      game_deltas/swrObjJdge_delta.cpp
+      game_deltas/swrObjJdge_delta.h
+      game_deltas/swrPlayerHUD_delta.cpp
+      game_deltas/swrPlayerHUD_delta.h
+      game_deltas/swrRace_delta.cpp
+      game_deltas/swrRace_delta.h
+      game_deltas/swrSound_delta.cpp
+      game_deltas/swrSound_delta.h
+      game_deltas/swrSpline_delta.cpp
+      game_deltas/swrSpline_delta.h
+      game_deltas/swrSprite_delta.cpp
+      game_deltas/swrSprite_delta.h
+      game_deltas/swrUI_delta.cpp
+      game_deltas/swrUI_delta.h
+      game_deltas/swrWeather_delta.cpp
+      game_deltas/swrWeather_delta.h
+      game_deltas/tracks_delta.c
+      game_deltas/tracks_delta.h
+      game_deltas/Window_delta.c
+      game_deltas/Window_delta.h
+      game_deltas/window_mode.h
+    )
+    target_sources(dinput_hook
+      PRIVATE
+      camera/camera.cpp
+      camera/camera.h
+      camera/player_camera.cpp
+      camera/player_camera.h
+    )
+    target_sources(dinput_hook
+      PRIVATE
+      nv_dds/nv_dds.cpp
+      nv_dds/nv_dds.h
     )
     set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/../src/generated/hook_generated.c PROPERTIES GENERATED TRUE)
     add_dependencies(dinput_hook generate_embedded_shaders generate_build_id)

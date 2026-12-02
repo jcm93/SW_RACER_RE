@@ -4,7 +4,7 @@
 // From https://github.com/RazorbladeByte/A3D-Live-/blob/master/ia3dapi.h
 // See the api book: http://www.worknd.ru/a3d30ref.pdf
 
-#include <Windows.h>
+#include <windows.h>
 
 // Feature flags
 #define A3D_1ST_REFLECTIONS 0x00000002
