@@ -9,6 +9,7 @@ build-*/
 CMakeUserPresets.json
 debug/
 *.zip
+dinput_hook/fastgltf-0.9.x/deps/*
 
 .gitconfig
 
